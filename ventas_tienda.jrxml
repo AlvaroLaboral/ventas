@@ -1,0 +1,216 @@
+<!-- Created with Jaspersoft Studio version 7.0.3.final using JasperReports Library version 7.0.3-41034ca841d452f3305ba55b9042260aaa1ab5dd  -->
+<jasperReport name="ventas_tienda" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="e13af44c-da70-47b4-bc77-0f21f0b1395b">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="ventasAdapter"/>
+	<parameter name="tienda" class="java.lang.String">
+		<defaultValueExpression><![CDATA["Gijón"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="mes" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[3]]></defaultValueExpression>
+	</parameter>
+	<query language="SQL"><![CDATA[select  id, tienda,fecha, vendedor, categoria, producto, unidades, 
+precio, unidades*precio as importe
+from ventas_pclaboral 
+where  tienda = $P{tienda} and MONTH(FECHA) = $P{mes}
+order by categoria,fecha]]></query>
+	<field name="id" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="id"/>
+		<property name="com.jaspersoft.studio.field.label" value="id"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="ventas_pclaboral"/>
+	</field>
+	<field name="tienda" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="tienda"/>
+		<property name="com.jaspersoft.studio.field.label" value="tienda"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="ventas_pclaboral"/>
+	</field>
+	<field name="fecha" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="fecha"/>
+		<property name="com.jaspersoft.studio.field.label" value="fecha"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="ventas_pclaboral"/>
+	</field>
+	<field name="vendedor" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="vendedor"/>
+		<property name="com.jaspersoft.studio.field.label" value="vendedor"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="ventas_pclaboral"/>
+	</field>
+	<field name="categoria" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="categoria"/>
+		<property name="com.jaspersoft.studio.field.label" value="categoria"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="ventas_pclaboral"/>
+	</field>
+	<field name="producto" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="producto"/>
+		<property name="com.jaspersoft.studio.field.label" value="producto"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="ventas_pclaboral"/>
+	</field>
+	<field name="unidades" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="unidades"/>
+		<property name="com.jaspersoft.studio.field.label" value="unidades"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="ventas_pclaboral"/>
+	</field>
+	<field name="precio" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="precio"/>
+		<property name="com.jaspersoft.studio.field.label" value="precio"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="ventas_pclaboral"/>
+	</field>
+	<field name="importe" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.name" value="importe"/>
+		<property name="com.jaspersoft.studio.field.label" value="importe"/>
+	</field>
+	<variable name="id1" resetType="Column" calculation="Count" class="java.lang.Integer">
+		<expression><![CDATA[$F{id}]]></expression>
+	</variable>
+	<variable name="id2" resetType="Group" calculation="Count" resetGroup="Categoria" class="java.lang.Integer">
+		<expression><![CDATA[$F{id}]]></expression>
+	</variable>
+	<variable name="unidades1" resetType="Group" calculation="Sum" resetGroup="Categoria" class="java.lang.Integer">
+		<expression><![CDATA[$F{unidades}]]></expression>
+	</variable>
+	<variable name="id3" resetType="Group" calculation="Count" resetGroup="Categoria" class="java.lang.Integer">
+		<expression><![CDATA[$F{id}]]></expression>
+	</variable>
+	<variable name="importe1" resetType="Group" calculation="Highest" resetGroup="Categoria" class="java.lang.Long">
+		<expression><![CDATA[$F{importe}]]></expression>
+	</variable>
+	<variable name="importe2" resetType="Group" calculation="Sum" resetGroup="Categoria" class="java.lang.Long">
+		<expression><![CDATA[$F{importe}]]></expression>
+	</variable>
+	<group name="Categoria">
+		<expression><![CDATA[$F{categoria}]]></expression>
+		<groupHeader>
+			<band height="58">
+				<element kind="textField" uuid="69d6d61e-c615-4dbc-88ee-f5fa77a79940" x="0" y="20" width="100" height="30">
+					<expression><![CDATA[$F{categoria}]]></expression>
+				</element>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="150">
+				<element kind="textField" uuid="8735d470-f8d5-421a-aad4-75074f22dff4" x="60" y="26" width="90" height="14">
+					<expression><![CDATA[$V{unidades1}]]></expression>
+				</element>
+				<element kind="staticText" uuid="17e84feb-b85e-4f7b-add8-9d83c6381234" x="0" y="10" width="58" height="16">
+					<text><![CDATA[Nº ventas]]></text>
+				</element>
+				<element kind="textField" uuid="f53d43fa-a950-4cf3-8f65-f1bf5ce6699d" x="0" y="26" width="58" height="14">
+					<expression><![CDATA[$V{id3}]]></expression>
+				</element>
+				<element kind="staticText" uuid="7e655afc-73cf-4a11-8bcc-1ae6faaf63f8" x="60" y="10" width="90" height="15">
+					<text><![CDATA[Unidades vendidas]]></text>
+				</element>
+				<element kind="textField" uuid="3760d57f-911e-4b1e-b843-8fa6702c4505" x="150" y="26" width="100" height="14">
+					<expression><![CDATA[$V{importe1}]]></expression>
+				</element>
+				<element kind="staticText" uuid="aca95442-1f57-4803-9184-4736f4c5fb96" x="150" y="10" width="100" height="15">
+					<text><![CDATA[Venta mas alta]]></text>
+				</element>
+				<element kind="textField" uuid="a1ce597a-a814-4495-87e0-9e29b573c928" x="250" y="26" width="68" height="14">
+					<expression><![CDATA[$V{importe2}]]></expression>
+				</element>
+				<element kind="staticText" uuid="690a55dd-765c-4a44-9068-fd178d7c006a" x="250" y="10" width="70" height="15">
+					<text><![CDATA[Total facturado]]></text>
+				</element>
+				<element kind="subreport" uuid="35e236a3-d16f-47a5-a980-c43f0f26687c" x="10" y="73" width="453" height="56">
+					<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+					<expression><![CDATA["ventas_vendedor_sub.jasper"]]></expression>
+					<parameter name="tienda">
+						<expression><![CDATA[$P{tienda}]]></expression>
+					</parameter>
+					<parameter name="mes">
+						<expression><![CDATA[$P{mes}]]></expression>
+					</parameter>
+					<parameter name="categoria">
+						<expression><![CDATA[$F{categoria}]]></expression>
+					</parameter>
+				</element>
+			</band>
+		</groupFooter>
+	</group>
+	<background splitType="Stretch"/>
+	<title height="60" splitType="Stretch">
+		<element kind="staticText" uuid="0717998f-382a-418b-b7f8-1a1f8301cf6a" x="90" y="10" width="259" height="39" fontSize="24.0">
+			<text><![CDATA[PC Laboral – Ventas de ]]></text>
+		</element>
+		<element kind="textField" uuid="94465b7f-00f2-4bbc-a5bb-bbfea2eec036" x="350" y="11" width="130" height="38" fontSize="24.0">
+			<expression><![CDATA[$F{tienda}]]></expression>
+		</element>
+	</title>
+	<pageHeader height="49" splitType="Stretch">
+		<element kind="textField" uuid="2f39967f-77c7-440f-8927-db9363800088" x="0" y="9" width="100" height="30" fontSize="15.0">
+			<expression><![CDATA["Mes " + $P{mes} + "/2026"]]></expression>
+		</element>
+		<element kind="textField" uuid="3f512aac-5baf-4b57-992f-cc0fab322314" x="460" y="14" width="100" height="30" pattern="dd/MM/yyyy">
+			<expression><![CDATA[new java.util.Date()]]></expression>
+		</element>
+	</pageHeader>
+	<columnHeader height="30" splitType="Stretch">
+		<element kind="staticText" uuid="0532f43d-4297-465c-874f-7a1c73ddd40e" x="0" y="0" width="30" height="20">
+			<text><![CDATA[Nº]]></text>
+		</element>
+		<element kind="staticText" uuid="d4155c7c-fcb8-4814-8cf4-bcef3ddc8a8d" x="30" y="0" width="80" height="20">
+			<text><![CDATA[fecha]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="7d65cb32-b142-405a-88f4-99b174a23cad"/>
+		</element>
+		<element kind="staticText" uuid="ecb0eb3a-5ed8-46e1-9543-a323493b9a10" x="110" y="0" width="90" height="19">
+			<text><![CDATA[vendedor]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="95189d97-db4e-4fef-b24a-cebe2af9c7d9"/>
+		</element>
+		<element kind="staticText" uuid="5b7d6b4a-8ecb-47de-b625-adb07e4f01cd" x="200" y="1" width="118" height="19">
+			<text><![CDATA[producto]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="91d0d87b-5624-4f95-858c-ee72175a1cbf"/>
+		</element>
+		<element kind="staticText" uuid="23d0d47f-4745-4fdf-941d-f2103c6bed25" x="320" y="1" width="68" height="18" hTextAlign="Center">
+			<text><![CDATA[unidades]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="15c22f90-256d-40ea-ade5-a0d431a6144e"/>
+		</element>
+		<element kind="staticText" uuid="9fbb75d2-83dd-486a-b16e-c217bcd3a114" x="388" y="1" width="59" height="18">
+			<text><![CDATA[precio]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="bbba431e-5a37-4da2-8946-85b9f04a0a57"/>
+		</element>
+		<element kind="staticText" uuid="a50356c5-7b8c-4d38-ab29-7673b36f44a9" x="447" y="0" width="100" height="19">
+			<text><![CDATA[importe]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="91ee157c-6f57-4341-8dcc-1da518d0f487"/>
+		</element>
+	</columnHeader>
+	<detail>
+		<band height="28" splitType="Stretch">
+			<element kind="textField" uuid="33dc109f-4c05-4bf0-9d46-5cdfa8657b4a" x="30" y="0" width="80" height="18" pattern="dd/MM/yyyy">
+				<expression><![CDATA[$F{fecha}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="7d65cb32-b142-405a-88f4-99b174a23cad"/>
+			</element>
+			<element kind="textField" uuid="41c36222-b261-4d41-a84e-48db4bcea843" x="110" y="0" width="90" height="18">
+				<expression><![CDATA[$F{vendedor}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="95189d97-db4e-4fef-b24a-cebe2af9c7d9"/>
+			</element>
+			<element kind="textField" uuid="8cf03918-26bb-47b1-bb58-bf4ad1eaa67f" x="200" y="1" width="118" height="18">
+				<expression><![CDATA[$F{producto}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="91d0d87b-5624-4f95-858c-ee72175a1cbf"/>
+			</element>
+			<element kind="textField" uuid="dab780d5-8ab2-4ab0-9b8d-fc3657b5521f" x="318" y="1" width="70" height="18" hTextAlign="Center">
+				<expression><![CDATA[$F{unidades}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="15c22f90-256d-40ea-ade5-a0d431a6144e"/>
+			</element>
+			<element kind="textField" uuid="d5576803-5d70-4ca2-b58e-537afbf9d06d" x="388" y="1" width="60" height="18" pattern="#,##0.00 €">
+				<expression><![CDATA[$F{precio}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="bbba431e-5a37-4da2-8946-85b9f04a0a57"/>
+			</element>
+			<element kind="textField" uuid="d4bb01d4-2c47-479a-88d6-93a6410f435e" x="447" y="0" width="100" height="18" pattern="#,##0.00 €">
+				<expression><![CDATA[$F{importe}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="91ee157c-6f57-4341-8dcc-1da518d0f487"/>
+			</element>
+			<element kind="textField" uuid="96840846-f2ed-4eaa-9b32-93e9edb96b4a" x="0" y="0" width="30" height="14">
+				<expression><![CDATA[$V{id2}]]></expression>
+			</element>
+		</band>
+	</detail>
+	<columnFooter height="76" splitType="Stretch"/>
+	<pageFooter height="47" splitType="Stretch">
+		<element kind="textField" uuid="eee92f4a-f7ac-4bb8-9943-68a5e855bfc8" x="370" y="10" width="100" height="30" hTextAlign="Right">
+			<expression><![CDATA["Página " + $V{PAGE_NUMBER}]]></expression>
+		</element>
+		<element kind="textField" uuid="4b3e7873-b350-4892-a465-90360025f08d" x="470" y="10" width="100" height="30" evaluationTime="Report" hTextAlign="Left">
+			<expression><![CDATA[" de " + $V{PAGE_NUMBER}]]></expression>
+		</element>
+	</pageFooter>
+	<summary height="42" splitType="Stretch"/>
+</jasperReport>
